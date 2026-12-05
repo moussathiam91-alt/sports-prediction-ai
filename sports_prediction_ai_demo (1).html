@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>SPORTS PREDICTION AI</title>
+<style>
+:root{--bg:#0b1220;--panel:#131f32;--panel2:#192840;--line:#2a3b55;--text:#f4f7fb;--muted:#a9b8cc;--gold:#e8bd62;--green:#47d7a0}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#101d31,#080e19 60%);color:var(--text);font:15px/1.5 Arial,sans-serif}
+header{padding:18px max(20px,calc((100% - 1100px)/2));display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:12px}
+.brand{font-weight:800;letter-spacing:.7px}.brand span{color:var(--gold)}select,button{font:inherit}select{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px}
+main{max-width:1100px;margin:auto;padding:28px 20px 60px}.hero{padding:30px;border:1px solid var(--line);border-radius:22px;background:radial-gradient(circle at 85% 10%,#31496b 0,transparent 35%),linear-gradient(130deg,#182a43,#111b2c)}
+.eyebrow{color:var(--gold);font-weight:700;text-transform:uppercase;letter-spacing:1.5px;font-size:12px}
+h1{font-size:clamp(30px,6vw,52px);line-height:1.08;margin:12px 0}p{color:var(--muted)}.hero p{max-width:650px;font-size:17px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.pill{border:1px solid #425673;border-radius:30px;padding:7px 12px;color:#dce7f5;font-size:13px}
+section{margin-top:30px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:10px;flex-wrap:wrap}h2{font-size:23px;margin:0 0 5px}.sports{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.sports button,.cta{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:10px 14px;border-radius:11px;cursor:pointer}.sports button.active{background:var(--gold);color:#171717;border-color:var(--gold);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:17px}.tag{font-size:11px;color:var(--gold);font-weight:700;text-transform:uppercase}.teams{font-size:18px;font-weight:700;margin:10px 0}.meta{font-size:13px;color:var(--muted)}.prediction{margin-top:13px;padding:11px;background:var(--panel2);border-radius:10px}.prediction b{color:var(--green)}
+.notice{border:1px solid #725b2d;background:#2a2418;color:#f2dfb5;padding:13px 15px;border-radius:12px;font-size:13px;margin-top:15px}
+.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:15px}.price{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}.price.featured{border-color:var(--gold)}.amount{font-size:30px;font-weight:800;margin:12px 0}.amount small{font-size:13px;color:var(--muted);font-weight:400}.cta{background:var(--gold);color:#171717;border:0;font-weight:800;width:100%;margin-top:12px}.muted{color:var(--muted);font-size:13px}
+footer{border-top:1px solid var(--line);padding:22px;text-align:center;color:var(--muted);font-size:12px}
+@media(max-width:560px){header{padding:14px 16px}.brand{font-size:13px}main{padding:18px 14px 40px}.hero{padding:22px}}
+</style>
+</head>
+<body>
+<header><div class="brand">SPORTS <span>PREDICTION AI</span></div>
+<select id="lang" aria-label="Language"><option value="fr">Français</option><option value="en">English</option></select></header>
+<main>
+<div class="hero">
+<div class="eyebrow" data-fr="Analyse sportive assistée par IA" data-en="AI-powered sports analysis">Analyse sportive assistée par IA</div>
+<h1 data-fr="Des analyses plus claires. Des décisions mieux informées." data-en="Clearer analysis. Better-informed decisions.">Des analyses plus claires. Des décisions mieux informées.</h1>
+<p data-fr="Une plateforme multisports qui étudie les statistiques et présente des probabilités, sans jamais garantir un résultat." data-en="A multi-sport platform that studies statistics and presents probabilities, without ever guaranteeing an outcome.">Une plateforme multisports qui étudie les statistiques et présente des probabilités, sans jamais garantir un résultat.</p>
+<div class="pills"><span class="pill">⚽ Football</span><span class="pill">🏀 Basketball</span><span class="pill">🎾 Tennis</span><span class="pill">🏐 Volleyball</span><span class="pill" data-fr="+ autres sports" data-en="+ more sports">+ autres sports</span></div>
+</div>
+<section>
+<div class="section-head"><div><h2 data-fr="Espace de démonstration" data-en="Demo area">Espace de démonstration</h2><div class="muted" data-fr="Exemples fictifs pour tester l'interface" data-en="Fictional examples to test the interface">Exemples fictifs pour tester l'interface</div></div></div>
+<div class="sports" id="filters"><button class="active" data-sport="all">Tous</button><button data-sport="football">⚽ Football</button><button data-sport="basket">🏀 Basketball</button><button data-sport="tennis">🎾 Tennis</button><button data-sport="volley">🏐 Volleyball</button></div>
+<div class="grid" id="matches">
+<div class="card" data-kind="football"><div class="tag">⚽ Football · Démo</div><div class="teams">Équipe A — Équipe B</div><div class="meta">Match fictif · Données non réelles</div><div class="prediction">Exemple de sortie : <b>Probabilité à calculer</b></div></div>
+<div class="card" data-kind="basket"><div class="tag">🏀 Basketball · Démo</div><div class="teams">Club C — Club D</div><div class="meta">Match fictif · Données non réelles</div><div class="prediction">Exemple de sortie : <b>Analyse à connecter</b></div></div>
+<div class="card" data-kind="tennis"><div class="tag">🎾 Tennis · Démo</div><div class="teams">Joueur E — Joueur F</div><div class="meta">Match fictif · Données non réelles</div><div class="prediction">Exemple de sortie : <b>Probabilité à calculer</b></div></div>
+<div class="card" data-kind="volley"><div class="tag">🏐 Volleyball · Démo</div><div class="teams">Club G — Club H</div><div class="meta">Match fictif · Données non réelles</div><div class="prediction">Exemple de sortie : <b>Analyse à connecter</b></div></div>
+</div>
+<div class="notice" data-fr="Important : cette maquette ne reçoit pas encore de données sportives en direct et ne produit pas de vrais pronostics. Les exemples sont fictifs. Le moteur statistique et la vérification des résultats seront développés avant toute vente." data-en="Important: this prototype does not yet receive live sports data or generate real predictions. Examples are fictional. The statistical engine and result tracking must be built before launch.">Important : cette maquette ne reçoit pas encore de données sportives en direct et ne produit pas de vrais pronostics. Les exemples sont fictifs. Le moteur statistique et la vérification des résultats seront développés avant toute vente.</div>
+</section>
+<section>
+<h2 data-fr="Abonnements Premium" data-en="Premium subscriptions">Abonnements Premium</h2>
+<p data-fr="Tarifs de départ proposés, à ajuster après les tests." data-en="Suggested launch prices, to be adjusted after testing.">Tarifs de départ proposés, à ajuster après les tests.</p>
+<div class="prices">
+<div class="price"><div class="tag" data-fr="Accès journalier" data-en="Daily access">Accès journalier</div><div class="amount">500 <small>FCFA / jour</small></div><div class="muted" data-fr="Accès aux analyses Premium pendant 24 h" data-en="Access to Premium analysis for 24 hours">Accès aux analyses Premium pendant 24 h</div><button class="cta" onclick="alert('Paiement non activé dans cette maquette.')">Choisir</button></div>
+<div class="price featured"><div class="tag" data-fr="Le plus populaire" data-en="Most popular">Le plus populaire</div><div class="amount">2 000 <small>FCFA / 7 jours</small></div><div class="muted" data-fr="Accès Premium pendant une semaine" data-en="Premium access for one week">Accès Premium pendant une semaine</div><button class="cta" onclick="alert('Paiement non activé dans cette maquette.')">Choisir</button></div>
+<div class="price"><div class="tag" data-fr="Accès mensuel" data-en="Monthly access">Accès mensuel</div><div class="amount">5 000 <small>FCFA / mois</small></div><div class="muted" data-fr="Accès Premium pendant 30 jours" data-en="Premium access for 30 days">Accès Premium pendant 30 jours</div><button class="cta" onclick="alert('Paiement non activé dans cette maquette.')">Choisir</button></div>
+</div>
+<p class="muted" data-fr="Wave, Orange Money et carte bancaire seront intégrés après le choix d'un prestataire de paiement et la mise en place du serveur." data-en="Wave, Orange Money and bank cards will be integrated after selecting a payment provider and setting up the backend.">Wave, Orange Money et carte bancaire seront intégrés après le choix d'un prestataire de paiement et la mise en place du serveur.</p>
+</section>
+</main>
+<footer>SPORTS PREDICTION AI · <span data-fr="Les probabilités ne sont pas des garanties. Pariez de manière responsable." data-en="Probabilities are not guarantees. Bet responsibly.">Les probabilités ne sont pas des garanties. Pariez de manière responsable.</span></footer>
+<script>
+const lang=document.getElementById('lang');
+lang.addEventListener('change',()=>{const l=lang.value;document.documentElement.lang=l;document.querySelectorAll('[data-fr]').forEach(el=>{el.textContent=el.dataset[l]||el.dataset.fr});});
+document.querySelectorAll('#filters button').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('#filters button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('#matches .card').forEach(card=>{card.style.display=btn.dataset.sport==='all'||card.dataset.kind===btn.dataset.sport?'block':'none'});}));
+</script>
+</body></html>
